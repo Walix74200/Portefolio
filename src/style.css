@@ -194,6 +194,20 @@ main > * > * { pointer-events: auto; }
 .demo .clair { background: #fff; }
 .note { padding: 10px 32px 22px; color: var(--gris); font-size: 1.0625rem; }
 
+.course { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 24px 32px 4px; }
+.course svg { cursor: default; }
+.course rect { fill: #fff; stroke: #cbd8e6; stroke-width: .5; }
+.course path { fill: none; stroke: var(--encre); stroke-width: 1.5; }
+.course text { font-size: 12.5px; font-weight: 500; fill: #1f63b8; }
+.course .indice rect { fill: #eef3f9; }
+.course .indice text { font-weight: 700; fill: var(--encre); }
+.course .essai rect { fill: var(--soleil); }
+.course .retour rect { fill: #f7b9b4; }
+.course .finie rect { fill: #d6f0d9; }
+.voie p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; padding-top: 8px; font-variant-numeric: tabular-nums; }
+.vitesse { display: flex; align-items: center; gap: 14px; }
+.vitesse input { flex: 0 1 220px; height: 32px; accent-color: var(--rouge); }
+
 @media (min-width: 1180px) { .etapes .demain { grid-column: span 2; } }
 @media (max-height: 830px) { .colonne { position: relative; top: 0; } }
 
@@ -218,6 +232,8 @@ main > * > * { pointer-events: auto; }
   .carton figure, .demo { margin-inline: -20px; }
   .carton figure:last-child, .demo { margin-bottom: -24px; }
   .carton figcaption, .resultat, .note { padding-inline: 20px; }
+  .course { gap: 12px; padding: 20px 20px 4px; }
+  .voie p { flex-direction: column; line-height: 1.25; }
   .hud { left: auto; margin: 0; right: 12px; top: 10px; width: 84px; height: 45px; }
   .hud strong { left: auto; right: 100%; bottom: 0; height: 100%; font-size: 1.125rem; padding: 0 4px 0 10px; }
   .depart > div { justify-content: flex-end; padding-bottom: 60px; }
