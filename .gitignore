@@ -1,0 +1,7 @@
+# Projets pas encore relus : ils restent sur l'ordinateur.
+brouillons/
+
+node_modules/
+dist/
+.cache-relief/
+.vite/

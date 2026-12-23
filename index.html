@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%NOM%</title>
+<meta name="description" content="%DESCRIPTION%">
+<meta property="og:title" content="%NOM%">
+<meta property="og:description" content="%DESCRIPTION%">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#1f7fa8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23d8292f'/%3E%3Cpath d='M8 48 27 17l9 14 6-8 15 25z' fill='%23fff8ea'/%3E%3C/svg%3E">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<a class="passer" href="#sommets">Aller aux projets</a>
+<div class="ciel" aria-hidden="true"><div class="etoiles"></div><div class="soleil"></div></div>
+<div class="affiche"><h1 id="nom" class="nom" aria-label="%NOM%"></h1></div>
+<canvas id="relief" aria-hidden="true"></canvas>
+<div id="reperes" class="reperes"></div>
+<div id="altimetre" class="altimetre" aria-hidden="true" hidden></div>
+
+<header class="barre">
+  <a class="marque" href="./" data-retour>%NOM%</a>
+  <nav aria-label="Navigation"><a href="#sommets">Sommets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="carte">
+  <section id="accueil" class="accueil">
+    <div class="intro">
+      <p class="presentation">%PRESENTATION%</p>
+      <a class="bouton" href="#sommets">Voir les sommets</a>
+      <p class="astuce" id="astuce"></p>
+    </div>
+    <p class="chargement" id="chargement" role="status">Le relief arrive</p>
+  </section>
+  <section id="sommets" class="sommets" aria-labelledby="t-sommets"></section>
+  <section id="parcours" class="parcours" aria-labelledby="t-parcours"></section>
+  <section id="contact" class="contact" aria-labelledby="t-contact"></section>
+</main>
+<article id="projet" class="projet" hidden></article>
+<dialog id="loupe" class="loupe" aria-label="Image agrandie"><img alt=""><button type="button" class="bouton">Fermer</button></dialog>
+<noscript><div class="sans-js">%SANS_JS%</div></noscript>
+</body>
+</html>

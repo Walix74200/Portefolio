@@ -1,0 +1,14 @@
+[
+  { "id": "dent-doche", "nom": "Dent d'Oche", "altitude": 2221, "massif": "Chablais", "lat": 46.3525, "lon": 6.7292 },
+  { "id": "roc-denfer", "nom": "Roc d'Enfer", "altitude": 2243, "massif": "Chablais", "lat": 46.1903, "lon": 6.6103 },
+  { "id": "cornettes-de-bise", "nom": "Cornettes de Bise", "altitude": 2432, "massif": "Chablais", "lat": 46.3342, "lon": 6.7850, "descente": 200 },
+  { "id": "hauts-forts", "nom": "Les Hauts-Forts", "altitude": 2466, "massif": "Chablais", "lat": 46.1684, "lon": 6.7773 },
+  { "id": "mole", "nom": "Le Môle", "altitude": 1863, "massif": "Chablais", "lat": 46.1058, "lon": 6.4564 },
+  { "id": "marcelly", "nom": "Pointe de Marcelly", "altitude": 1999, "massif": "Giffre", "lat": 46.1286, "lon": 6.5754 },
+  { "id": "pointe-percee", "nom": "Pointe Percée", "altitude": 2750, "massif": "Aravis", "lat": 45.9556, "lon": 6.5558 },
+  { "id": "tournette", "nom": "La Tournette", "altitude": 2351, "massif": "Bornes", "lat": 45.8294, "lon": 6.2856 },
+  { "id": "buet", "nom": "Mont Buet", "altitude": 3096, "massif": "Giffre", "lat": 46.0247, "lon": 6.8528 },
+  { "id": "brevent", "nom": "Le Brévent", "altitude": 2525, "massif": "Aiguilles Rouges", "lat": 45.9339, "lon": 6.8378 },
+  { "id": "aiguille-verte", "nom": "Aiguille Verte", "altitude": 4122, "massif": "Mont-Blanc", "lat": 45.9347, "lon": 6.9700 },
+  { "id": "mont-blanc", "nom": "Mont Blanc", "altitude": 4806, "massif": "Mont-Blanc", "lat": 45.8326, "lon": 6.8652, "descente": 345 }
+]

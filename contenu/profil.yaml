@@ -1,0 +1,45 @@
+# Tout ce qui parle de toi sur le site. Les projets, eux, sont dans le dossier « projets ».
+nom: Lucas Bonsergent
+presentation: Élève ingénieur à l'EPITA, originaire de Haute-Savoie. Sur cette carte, chaque projet est un sommet.
+description: Le portfolio de Lucas Bonsergent, élève ingénieur à l'EPITA. Le vrai relief de la Haute-Savoie en 3D, où chaque projet est un sommet à descendre à ski.
+
+contact:
+  titre: Je cherche un stage en data à partir de septembre 2027.
+  texte: Data engineer ou data scientist, 18 à 22 semaines. Une idée, une question, un projet ? Écrivez-moi.
+  mail: lucas.bonsergent@epita.fr
+  liens:
+    - nom: GitHub
+      url: https://github.com/Walix74200
+    - nom: LinkedIn
+      url: https://www.linkedin.com/in/lucas-bonsergent
+
+# Du plus ancien au plus récent. La dernière étape est placée au sommet du Mont Blanc.
+parcours:
+  - date: Juin 2023
+    titre: Baccalauréat général
+    lieu: Lycée Saint-Joseph, Thonon-les-Bains
+    texte: Mathématiques, physique-chimie et SVT, mention assez bien.
+  - date: Sept. 2023 à mai 2026
+    titre: Bachelor en intelligence artificielle
+    lieu: IA Institut, Paris
+    texte: Machine learning, deep learning, data engineering et MLOps.
+  - date: Mai à juin 2024
+    titre: Stage en computer vision
+    lieu: Cypheme, Station F
+    texte: Détection d'étiquettes anti-contrefaçon sur des photos de produits avec YOLO et GroundingDINO.
+  - date: Avr. à mai 2025
+    titre: Stage de développeur full-stack IA
+    lieu: Fin Idea, Paris
+    texte: Un chatbot relié à un LLM, qui recommande une formation parmi 800.
+  - date: Sept. 2025 à mai 2026
+    titre: BSc in Computing, with Distinction
+    lieu: Griffith College, Dublin
+    texte: Développement logiciel, bases de données et réseaux.
+  - date: Depuis sept. 2026
+    titre: Cycle ingénieur
+    lieu: EPITA, Paris
+    texte: Diplôme d'ingénieur en informatique, première année.
+  - date: Sept. 2027
+    titre: Prochaine étape
+    lieu: Un stage en data
+    texte: 18 à 22 semaines, en data engineering ou en data science.
