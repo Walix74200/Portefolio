@@ -37,7 +37,7 @@ export default function (hote, { calme }) {
       <g transform="translate(${DEPOT.x} ${DEPOT.y})"><path d="M-17 13V-5L0-18 17-5v18z" fill="#12263f"/><path d="M-7 13V1H7v12z" fill="#ffd257"/></g>
       <g class="camion"><path d="M-14-8h17V8h-17z" fill="#fff" stroke="#12263f" stroke-width="2"/><path d="M3-4h7l5 6v6H3z" fill="#ffd257" stroke="#12263f" stroke-width="2" stroke-linejoin="round"/><circle cx="-8" cy="9" r="3.5" fill="#12263f"/><circle cx="8" cy="9" r="3.5" fill="#12263f"/></g>
     </svg>
-    <div class="resultat"><p role="status"></p><div><button type="button" class="bouton clair" data-hasard>Au hasard</button><button type="button" class="bouton clair" data-vider>Vider</button></div></div>
+    <div class="resultat empile" style="--lignes: 2"><p role="status"></p><div><button type="button" class="bouton clair" data-hasard>Au hasard</button><button type="button" class="bouton clair" data-vider>Vider</button></div></div>
     <p class="note">Distances à vol d’oiseau ici, par la route dans l’application. Touchez un magasin pour l’enlever.</p>`;
   const svg = hote.querySelector('svg'), route = hote.querySelector('.route'), camion = hote.querySelector('.camion'), texte = hote.querySelector('[role=status]');
   let m = [{ x: 118, y: 92 }, { x: 530, y: 120 }, { x: 205, y: 318 }, { x: 420, y: 70 }, { x: 545, y: 300 }, { x: 80, y: 235 }], pris = null, bouge = false, total = 0, le = 0;

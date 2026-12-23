@@ -101,6 +101,7 @@ export function contenu({ brouillons }) {
       // SITE_URL (fourni par le déploiement) permet l'image d'aperçu quand on partage un lien.
       if (process.env.SITE_URL) html = html.replace('</title>', `</title>\n<meta property="og:image" content="${process.env.SITE_URL.replace(/\/$/, '')}/partage.jpg">\n<meta name="twitter:card" content="summary_large_image">`);
       return html.replaceAll('%NOM%', esc(p.nom)).replaceAll('%DESCRIPTION%', esc(p.description)).replaceAll('%PRESENTATION%', esc(p.presentation))
+        .replace('%VOIR%', projets.length > 1 ? `Voir les ${projets.length} projets` : 'Voir les sommets')
         .replace('%SANS_JS%', `<h2>Projets</h2>${projets.map(x => `<h3>${esc(x.titre)}</h3><p>${esc(x.resume)}</p>${x.liens.map(l => `<p><a href="${esc(l.url)}">${esc(l.nom)}</a></p>`).join('')}`).join('')}<h2>Contact</h2><p><a href="mailto:${esc(p.contact.mail)}">${esc(p.contact.mail)}</a></p>`);
     },
     // Une page par projet, pour que chaque lien partagé ait son titre et sa description.

@@ -65,7 +65,7 @@ const reperes = sommets.map(s => {
   if (p) { b.href = lien(p); b.dataset.projet = p.slug; b.style.setProperty('--piste', p.couleur); } else b.type = 'button';
   b.innerHTML = p ? `<span class="fanion"><span class="disque" aria-hidden="true"></span><span>${esc(p.titre)}<small>${esc(s.nom)}</small></span></span><i></i>` : `<span class="nom-sommet">${esc(s.nom)}<small>${metres(s.altitude)}</small></span><i></i>`;
   $('#reperes').append(b);
-  const r = { s, p, b, vu: true };
+  const r = { s, p, b, vu: true, largeur: 0 };
   const montrer = () => { survole = r; info.textContent = p ? `${s.nom} : ${p.titre}, piste ${p.piste}.` : `${s.nom}, ${metres(s.altitude)} (${s.massif}). Piste pas encore ouverte.`; if (p) prechauffer(p); };
   const oublier = () => { if (survole === r) { survole = null; info.textContent = INFO; } };
   b.addEventListener('pointerenter', montrer); b.addEventListener('focus', montrer);
@@ -73,6 +73,9 @@ const reperes = sommets.map(s => {
   if (!p) b.addEventListener('click', () => { montrer(); monde?.onde(...s.position); b.classList.remove('refus'); void b.offsetWidth; b.classList.add('refus'); });
   return r;
 });
+// Largeur des drapeaux, avec l'allongement au survol : sert à les retourner près du bord droit.
+const mesurerFanions = () => { for (const r of reperes) if (r.p) r.largeur = $('.fanion', r.b).offsetWidth + 16; };
+mesurerFanions(); document.fonts?.ready.then(mesurerFanions); addEventListener('resize', mesurerFanions);
 for (const f of $$('.fiche')) {
   const r = reperes.find(x => x.p?.slug === f.dataset.projet);
   f.addEventListener('pointerenter', () => { survole = r; prechauffer(r.p); });
@@ -137,7 +140,7 @@ function cadrerCarte() {
   const g = calme ? 0 : 1, zone = 1 - Math.min(1, Math.abs(s - 1));
   cadre.pos.set(mix(a.pos[0], b.pos[0], t) + nx * 1.6 * g, mix(a.pos[1], b.pos[1], t) - ny * .5 * g, mix(a.pos[2], b.pos[2], t));
   cadre.vise.set(mix(a.vise[0], b.vise[0], t), mix(a.vise[1], b.vise[1], t), mix(a.vise[2], b.vise[2], t));
-  cadre.fov = mix(a.fov, b.fov, t) * (etroit ? 1.25 + .25 * zone : 1 + zone * borne(1.8 / (innerWidth / innerHeight) - 1, 0, .3));
+  cadre.fov = mix(a.fov, b.fov, t) * (etroit ? 1.25 + .25 * zone : 1 + (s < 1 ? 1 : zone) * borne(1.8 / (innerWidth / innerHeight) - 1, 0, .3));
   if (etroit) { cadre.vise.x -= 9 * zone; cadre.pos.x -= 6 * zone; }
   cadre.dx = petit() ? 0 : .15 * zone; cadre.dy = etroit ? -.14 * zone : 0;
   if (survole && zone > .5 && g) { cadre.vise.x = mix(cadre.vise.x, survole.s.position[0], .16); cadre.vise.z = mix(cadre.vise.z, survole.s.position[1], .16); cadre.fov *= .94; }
@@ -159,6 +162,7 @@ function placerReperes() {
     r.b.style.transform = `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)`;
     r.b.style.visibility = q.devant && q.x > -80 && q.x < innerWidth + 80 ? '' : 'hidden';
     r.b.classList.toggle('actif', survole === r);
+    if (r.p) r.b.classList.toggle('tourne', q.x + r.largeur > innerWidth - 8);
   });
 }
 let tour = 0;

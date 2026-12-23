@@ -50,7 +50,7 @@ export default function (hote, { calme }) {
   hote.className = 'demo';
   hote.innerHTML = `
     <div class="course">${plateau('Classique')}${plateau('Optimisée')}</div>
-    <div class="resultat"><p role="status"></p><div><button type="button" class="bouton" data-depart></button><button type="button" class="bouton clair" data-autre>Autre grille</button></div></div>
+    <div class="resultat empile"><p role="status"></p><div><button type="button" class="bouton" data-depart></button><button type="button" class="bouton clair" data-autre>Autre grille</button></div></div>
     <label class="note vitesse">Vitesse <input type="range" min="0" max="3.3" step=".1" value="1.6"></label>`;
   const voies = [...hote.querySelectorAll('.voie')].map((v, i) => ({ optimisee: i === 1, cases: [...v.querySelectorAll('g')], texte: v.querySelector('p span') }));
   const bouton = hote.querySelector('[data-depart]'), texte = hote.querySelector('[role=status]'), vitesse = hote.querySelector('input');
@@ -64,7 +64,7 @@ export default function (hote, { calme }) {
       v.texte.textContent = '0 essai';
     }
     marche = false; reste = 0; elan = 1; bouton.textContent = 'Départ';
-    texte.innerHTML = `<strong>Grille ${niveau}</strong> Les deux méthodes écrivent au même rythme. Laquelle finit la première ?`;
+    texte.innerHTML = `<strong>Grille ${niveau}</strong> Même rythme pour les deux. Laquelle finit la première ?`;
   }
   function dessiner(v) {
     v.cases.forEach((c, i) => {

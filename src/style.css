@@ -22,8 +22,9 @@ h2 { font: 700 clamp(2rem, 3.6vw, 3.1rem)/1.05 var(--titre); letter-spacing: -.0
 
 .passer { position: fixed; left: 12px; top: -80px; z-index: 30; background: var(--encre); color: #fff; padding: 12px 18px; }
 .passer:focus { top: 12px; }
-.bouton { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 0; background: var(--rouge); color: #fff; font: 600 1.0625rem/1.2 var(--titre); text-decoration: none; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding-right: 32px; transition: background .2s, padding .25s; }
-.bouton:hover { background: var(--rouge-fonce); padding-right: 42px; }
+.bouton { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 0; background: var(--rouge); color: #fff; font: 600 1.0625rem/1.2 var(--titre); text-decoration: none; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding-right: var(--pointe, 32px); transition: background .2s, padding .25s, margin .25s; }
+/* La marge compense l'allongement : au survol, rien autour du bouton ne bouge. */
+.bouton:hover { background: var(--rouge-fonce); padding-right: calc(var(--pointe, 32px) + 10px); margin-right: -10px; }
 .bouton.clair { background: var(--bleu-pale); color: var(--encre); }
 .bouton.clair:hover { background: #c4d9f0; }
 .disque { display: inline-block; width: .85em; height: .85em; border-radius: 50%; background: var(--piste); flex: none; }
@@ -79,8 +80,11 @@ main > * > * { pointer-events: auto; }
 .ouvert i { position: absolute; left: -1.5px; bottom: 0; width: 3px; height: 84px; background: var(--encre); }
 .fanion { position: absolute; left: 1px; bottom: 44px; display: flex; gap: 9px; align-items: center; background: var(--piste); color: #fff; padding: 9px 30px 9px 13px; white-space: nowrap; clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%); transition: padding .25s; animation: flotter 3.2s ease-in-out infinite; }
 .fanion .disque { display: none; }
+/* Près du bord droit, le drapeau se tourne vers l'intérieur. */
+.tourne .fanion { left: auto; right: 1px; padding: 9px 13px 9px 30px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 13px 50%); animation: none; }
 .fanion small { display: block; font: 500 .9375rem/1.15 var(--texte); margin-top: 2px; }
 .ouvert:hover .fanion, .ouvert.actif .fanion { padding-right: 46px; }
+.tourne:hover .fanion, .tourne.actif .fanion { padding-right: 13px; padding-left: 46px; }
 @keyframes flotter { 50% { clip-path: polygon(0 0, calc(100% - 7px) 0, calc(100% - 17px) 54%, calc(100% - 3px) 100%, 0 100%); } }
 .ferme { opacity: 0; visibility: hidden; transition: opacity .3s; z-index: 1; }
 .tous .ferme { opacity: 1; visibility: visible; }
@@ -192,6 +196,10 @@ main > * > * { pointer-events: auto; }
 .resultat strong { display: block; font: 700 1.75rem/1.1 var(--titre); }
 .resultat div { display: flex; gap: 8px; }
 .demo .clair { background: #fff; }
+.demo .bouton { white-space: nowrap; }
+/* Texte au-dessus des boutons, avec une hauteur réservée : les boutons restent en place quand il change. */
+.empile { display: block; }
+.empile p { min-height: calc(1.925rem + var(--lignes, 1) * 1lh); margin-bottom: 14px; }
 .note { padding: 10px 32px 22px; color: var(--gris); font-size: 1.0625rem; }
 
 .course { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 24px 32px 4px; }
@@ -234,6 +242,9 @@ main > * > * { pointer-events: auto; }
   .carton figcaption, .resultat, .note { padding-inline: 20px; }
   .course { gap: 12px; padding: 20px 20px 4px; }
   .voie p { flex-direction: column; line-height: 1.25; }
+  .demo .bouton { --pointe: 26px; padding-left: 16px; }
+  .empile p { min-height: calc(1.65rem + (var(--lignes, 1) + 1) * 1lh); }
+  .empile strong { font-size: 1.5rem; }
   .hud { left: auto; margin: 0; right: 12px; top: 10px; width: 84px; height: 45px; }
   .hud strong { left: auto; right: 100%; bottom: 0; height: 100%; font-size: 1.125rem; padding: 0 4px 0 10px; }
   .depart > div { justify-content: flex-end; padding-bottom: 60px; }
