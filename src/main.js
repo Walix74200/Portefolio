@@ -163,14 +163,16 @@ function placerReperes() {
   reperes.forEach((r, i) => {
     const [x, z] = r.s.position, h = monde.ensemble.altitude(x, z), q = monde.projeter(x, h, z);
     if (i === tour) r.b.classList.toggle('cache', monde.cache(x, h, z));
-    r.b.style.transform = `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)`;
+    // Un sommet à peine sorti de l'écran garde son drapeau au bord, entier.
+    const bord = r.p ? borne(q.x, 6, innerWidth - 6) : q.x;
+    r.b.style.transform = `translate(${bord.toFixed(1)}px, ${q.y.toFixed(1)}px)`;
     const montre = q.devant && q.x > -80 && q.x < innerWidth + 80 && !(r.p && gene(q.y));
     r.b.style.visibility = montre ? '' : 'hidden';
     r.b.classList.toggle('actif', survole === r);
     if (!r.p) return;
-    const tourne = q.x + r.largeur > innerWidth - 8;
+    const tourne = bord + r.largeur > innerWidth - 8;
     r.b.classList.toggle('tourne', tourne);
-    if (montre) drapeaux.push({ r, y: q.y, gauche: tourne ? q.x - r.largeur : q.x });
+    if (montre) drapeaux.push({ r, y: q.y, gauche: tourne ? bord - r.largeur : bord });
   });
   // Deux drapeaux se chevauchent : celui de derrière prend un mât plus long, sauf s'il devait sortir de la carte.
   const pied = petit() ? 26 : 44, places = [];
