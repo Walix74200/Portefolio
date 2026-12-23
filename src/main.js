@@ -156,11 +156,14 @@ function placerReperes() {
   $('#reperes').classList.toggle('tous', moment > .55);
   if (!visible) return;
   tour = (tour + 1) % reperes.length;
+  // Sur petit écran, un drapeau ne cache ni le nom ni la présentation : il apparaît dès qu'ils s'écartent.
+  const textes = petit() ? ['#nom', '.intro'].map(t => $(t).getBoundingClientRect()) : [];
+  const gene = y => textes.some(t => y - 80 < t.bottom - 12 && y - 26 > t.top + 4);
   reperes.forEach((r, i) => {
     const [x, z] = r.s.position, h = monde.ensemble.altitude(x, z), q = monde.projeter(x, h, z);
     if (i === tour) r.b.classList.toggle('cache', monde.cache(x, h, z));
     r.b.style.transform = `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)`;
-    r.b.style.visibility = q.devant && q.x > -80 && q.x < innerWidth + 80 ? '' : 'hidden';
+    r.b.style.visibility = q.devant && q.x > -80 && q.x < innerWidth + 80 && !(r.p && gene(q.y)) ? '' : 'hidden';
     r.b.classList.toggle('actif', survole === r);
     if (r.p) r.b.classList.toggle('tourne', q.x + r.largeur > innerWidth - 8);
   });
