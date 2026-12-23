@@ -73,8 +73,8 @@ const reperes = sommets.map(s => {
   if (!p) b.addEventListener('click', () => { montrer(); monde?.onde(...s.position); b.classList.remove('refus'); void b.offsetWidth; b.classList.add('refus'); });
   return r;
 });
-// Largeur des drapeaux, avec l'allongement au survol : sert à les retourner près du bord droit.
-const mesurerFanions = () => { for (const r of reperes) if (r.p) r.largeur = $('.fanion', r.b).offsetWidth + 16; };
+// Taille des drapeaux, avec l'allongement au survol : sert à les retourner près du bord droit et à les écarter.
+const mesurerFanions = () => { for (const r of reperes) if (r.p) { const f = $('.fanion', r.b); r.largeur = f.offsetWidth + 16; r.hauteur = f.offsetHeight; } };
 mesurerFanions(); document.fonts?.ready.then(mesurerFanions); addEventListener('resize', mesurerFanions);
 for (const f of $$('.fiche')) {
   const r = reperes.find(x => x.p?.slug === f.dataset.projet);
@@ -159,13 +159,30 @@ function placerReperes() {
   // Sur petit écran, un drapeau ne cache ni le nom ni la présentation : il apparaît dès qu'ils s'écartent.
   const textes = petit() ? ['#nom', '.intro'].map(t => $(t).getBoundingClientRect()) : [];
   const gene = y => textes.some(t => y - 80 < t.bottom - 12 && y - 26 > t.top + 4);
+  const drapeaux = [];
   reperes.forEach((r, i) => {
     const [x, z] = r.s.position, h = monde.ensemble.altitude(x, z), q = monde.projeter(x, h, z);
     if (i === tour) r.b.classList.toggle('cache', monde.cache(x, h, z));
     r.b.style.transform = `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)`;
-    r.b.style.visibility = q.devant && q.x > -80 && q.x < innerWidth + 80 && !(r.p && gene(q.y)) ? '' : 'hidden';
+    const montre = q.devant && q.x > -80 && q.x < innerWidth + 80 && !(r.p && gene(q.y));
+    r.b.style.visibility = montre ? '' : 'hidden';
     r.b.classList.toggle('actif', survole === r);
-    if (r.p) r.b.classList.toggle('tourne', q.x + r.largeur > innerWidth - 8);
+    if (!r.p) return;
+    const tourne = q.x + r.largeur > innerWidth - 8;
+    r.b.classList.toggle('tourne', tourne);
+    if (montre) drapeaux.push({ r, y: q.y, gauche: tourne ? q.x - r.largeur : q.x });
+  });
+  // Deux drapeaux se chevauchent : celui de derrière prend un mât plus long, sauf s'il devait sortir de la carte.
+  const pied = petit() ? 26 : 44, places = [];
+  drapeaux.sort((a, b) => b.y - a.y).forEach((d, rang) => {
+    const haut = d.r.hauteur; let bas = d.y - pied;
+    for (const p of [...places].sort((a, b) => b.bas - a.bas)) {
+      if (d.gauche < p.gauche + p.r.largeur && p.gauche < d.gauche + d.r.largeur && bas > p.bas - p.r.hauteur - 5 && bas - haut < p.bas + 5) bas = p.bas - p.r.hauteur - 6;
+    }
+    if (bas - haut < 66 || gene(bas + pied)) bas = d.y - pied;
+    d.bas = bas; places.push(d);
+    d.r.b.style.setProperty('--mat', `${Math.round(d.y - pied - bas)}px`);
+    d.r.b.style.zIndex = 3 + drapeaux.length - rang;
   });
 }
 let tour = 0;
