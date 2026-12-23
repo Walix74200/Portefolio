@@ -140,8 +140,8 @@ function cadrerCarte() {
   const g = calme ? 0 : 1, zone = 1 - Math.min(1, Math.abs(s - 1));
   cadre.pos.set(mix(a.pos[0], b.pos[0], t) + nx * 1.6 * g, mix(a.pos[1], b.pos[1], t) - ny * .5 * g, mix(a.pos[2], b.pos[2], t));
   cadre.vise.set(mix(a.vise[0], b.vise[0], t), mix(a.vise[1], b.vise[1], t), mix(a.vise[2], b.vise[2], t));
-  cadre.fov = mix(a.fov, b.fov, t) * (etroit ? 1.25 + .25 * zone : 1 + (s < 1 ? 1 : zone) * borne(1.8 / (innerWidth / innerHeight) - 1, 0, .3));
-  if (etroit) { cadre.vise.x -= 9 * zone; cadre.pos.x -= 6 * zone; }
+  cadre.fov = mix(a.fov, b.fov, t) * (etroit ? 1.25 + .6 * zone : 1 + (s < 1 ? 1 : zone) * borne(1.8 / (innerWidth / innerHeight) - 1, 0, .3));
+  if (etroit) { cadre.vise.x -= 2 * zone; cadre.pos.x -= 6 * zone; }
   cadre.dx = petit() ? 0 : .15 * zone; cadre.dy = etroit ? -.14 * zone : 0;
   if (survole && zone > .5 && g) { cadre.vise.x = mix(cadre.vise.x, survole.s.position[0], .16); cadre.vise.z = mix(cadre.vise.z, survole.s.position[1], .16); cadre.fov *= .94; }
   etat.heure = mix(a.heure, b.heure, t) + (s < .5 ? nx * .28 : 0);
